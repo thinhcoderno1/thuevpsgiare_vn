@@ -1,15 +1,19 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, MapPin, Mail, Phone, Building2, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, MapPin, Mail, Phone, Building2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { FadeIn } from '@/components/ui/FadeIn';
+
 
 export function Footer() {
   return (
     <footer className="bg-brand-900 text-white pt-16 pb-12 border-t border-brand-800">
       <Container>
         {/* Main 4-column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-brand-800/80">
+        <FadeIn direction="up" delay={0.05}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-brand-800/80">
+
           {/* Col 1: Dịch vụ & Hướng dẫn */}
           <div>
             <h3 className="text-white text-[17px] font-heading font-semibold mb-4 border-l-2 border-accent-500 pl-3">
@@ -196,6 +200,7 @@ export function Footer() {
             </div>
           </div>
         </div>
+        </FadeIn>
 
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-white/70">

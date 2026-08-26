@@ -1,8 +1,9 @@
 import React from 'react';
-import { Headset, ShieldCheck, Terminal, Boxes, Check } from 'lucide-react';
+import { Headset, ShieldCheck, Terminal, Boxes } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { FeatureCard } from '@/components/ui/FeatureCard';
+import { FadeIn, FadeInStagger } from '@/components/ui/FadeIn';
 
 export function Benefits() {
   const benefits = [
@@ -50,42 +51,46 @@ export function Benefits() {
         />
 
         {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {benefits.map((benefit, idx) => (
-            <FeatureCard
-              key={idx}
-              icon={benefit.icon}
-              title={benefit.title}
-              description={benefit.description}
-              tag={benefit.tag}
-            />
+            <FadeIn key={idx} className="h-full">
+              <FeatureCard
+                icon={benefit.icon}
+                title={benefit.title}
+                description={benefit.description}
+                tag={benefit.tag}
+              />
+            </FadeIn>
           ))}
-        </div>
+        </FadeInStagger>
 
         {/* Metric Stats Strip */}
-        <div className="bg-white rounded-xl border border-line p-8 md:p-10 shadow-xs">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-line">
-            {metrics.map((metric, idx) => (
-              <div
-                key={idx}
-                className={`flex flex-col items-center text-center ${
-                  idx > 0 ? 'pt-6 lg:pt-0 lg:pl-6' : ''
-                }`}
-              >
-                <span className="text-[32px] md:text-[40px] font-heading font-extrabold text-brand-700 tracking-tight mb-1">
-                  {metric.value}
-                </span>
-                <span className="text-[15px] font-bold text-ink-900 mb-1">
-                  {metric.label}
-                </span>
-                <span className="text-[13px] text-ink-400">
-                  {metric.desc}
-                </span>
-              </div>
-            ))}
+        <FadeIn direction="up" delay={0.15}>
+          <div className="bg-white rounded-xl border border-line p-8 md:p-10 shadow-xs">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-line">
+              {metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className={`flex flex-col items-center text-center ${
+                    idx > 0 ? 'pt-6 lg:pt-0 lg:pl-6' : ''
+                  }`}
+                >
+                  <span className="text-[32px] md:text-[40px] font-heading font-extrabold text-brand-700 tracking-tight mb-1">
+                    {metric.value}
+                  </span>
+                  <span className="text-[15px] font-bold text-ink-900 mb-1">
+                    {metric.label}
+                  </span>
+                  <span className="text-[13px] text-ink-400">
+                    {metric.desc}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );
 }
+

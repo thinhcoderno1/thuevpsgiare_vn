@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, BookOpen, Check, Server, Shield, Zap } from 'lucide-react';
+import { ChevronDown, Server, Shield, Zap } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
+import { FadeIn } from '@/components/ui/FadeIn';
 
 export function InfoSection() {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -20,12 +21,13 @@ export function InfoSection() {
         />
 
         {/* Content Wrapper with CSS Collapsible Height for SEO preservation */}
-        <div className="relative">
+        <FadeIn direction="up" delay={0.1} className="relative">
           <div
             className={`transition-all duration-300 ease-in-out overflow-hidden text-ink-600 ${
               isExpanded ? 'max-h-[6000px]' : 'max-h-[260px]'
             }`}
           >
+
             <div className="space-y-8 text-[15px] md:text-[16px] leading-[1.75] text-left">
               {/* Part 1 */}
               <div>
@@ -182,7 +184,7 @@ export function InfoSection() {
           {!isExpanded && (
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-surface-subtle via-surface-subtle/80 to-transparent pointer-events-none" />
           )}
-        </div>
+        </FadeIn>
 
         {/* Toggle Expand / Collapse Button */}
         <div className="mt-8 text-center relative z-10">

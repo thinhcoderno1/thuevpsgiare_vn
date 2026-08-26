@@ -3,6 +3,7 @@ import { Cpu, HardDrive, Infinity as InfinityIcon, Globe, Building2, Network } f
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { FeatureCard } from '@/components/ui/FeatureCard';
+import { FadeIn, FadeInStagger } from '@/components/ui/FadeIn';
 
 export function Features() {
   const features = [
@@ -54,18 +55,20 @@ export function Features() {
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, idx) => (
-            <FeatureCard
-              key={idx}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-              tag={feature.tag}
-            />
+            <FadeIn key={idx} className="h-full">
+              <FeatureCard
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+                tag={feature.tag}
+              />
+            </FadeIn>
           ))}
-        </div>
+        </FadeInStagger>
       </Container>
     </section>
   );
 }
+

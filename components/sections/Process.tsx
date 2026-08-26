@@ -1,7 +1,8 @@
 import React from 'react';
-import { Server, CreditCard, Cpu, KeyRound, ArrowRight } from 'lucide-react';
+import { Server, CreditCard, Cpu, KeyRound } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { FadeIn, FadeInStagger } from '@/components/ui/FadeIn';
 
 export function Process() {
   const steps = [
@@ -46,36 +47,38 @@ export function Process() {
           <div className="hidden lg:block absolute top-[48px] left-[10%] right-[10%] h-[2px] bg-brand-200 z-0" />
 
           {/* Stepper Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
             {steps.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-lg border border-line p-6 shadow-sm flex flex-col items-center text-center card-hover-effect"
-              >
-                {/* Step Circle with Icon */}
-                <div className="relative mb-5">
-                  <div className="w-16 h-16 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-sm">
-                    {item.icon}
+              <FadeIn key={idx} className="h-full">
+                <div
+                  className="bg-white rounded-lg border border-line p-6 shadow-sm flex flex-col items-center text-center card-hover-effect h-full"
+                >
+                  {/* Step Circle with Icon */}
+                  <div className="relative mb-5">
+                    <div className="w-16 h-16 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-sm">
+                      {item.icon}
+                    </div>
+                    <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-accent-500 text-white text-[11px] font-heading font-extrabold flex items-center justify-center shadow-xs">
+                      {idx + 1}
+                    </span>
                   </div>
-                  <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-accent-500 text-white text-[11px] font-heading font-extrabold flex items-center justify-center shadow-xs">
-                    {idx + 1}
-                  </span>
-                </div>
 
-                <span className="text-[12px] font-semibold text-brand-700 uppercase tracking-widest mb-1.5">
-                  Bước {item.step}
-                </span>
-                <h3 className="text-[18px] font-heading font-bold text-ink-900 mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] text-ink-500 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
+                  <span className="text-[12px] font-semibold text-brand-700 uppercase tracking-widest mb-1.5">
+                    Bước {item.step}
+                  </span>
+                  <h3 className="text-[18px] font-heading font-bold text-ink-900 mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] text-ink-500 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </FadeIn>
             ))}
-          </div>
+          </FadeInStagger>
         </div>
       </Container>
     </section>
   );
 }
+

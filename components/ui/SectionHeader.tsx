@@ -1,4 +1,5 @@
 import React from 'react';
+import { FadeIn } from '@/components/ui/FadeIn';
 
 interface SectionHeaderProps {
   overline?: string;
@@ -7,6 +8,7 @@ interface SectionHeaderProps {
   align?: 'center' | 'left';
   className?: string;
   id?: string;
+  animate?: boolean;
 }
 
 export function SectionHeader({
@@ -15,11 +17,13 @@ export function SectionHeader({
   subtitle,
   align = 'center',
   className = '',
+  id,
+  animate = true,
 }: SectionHeaderProps) {
   const isCenter = align === 'center';
 
-  return (
-    <div className={`mb-12 md:mb-16 ${isCenter ? 'text-center mx-auto' : 'text-left'} ${className}`}>
+  const content = (
+    <div id={id} className={`mb-12 md:mb-16 ${isCenter ? 'text-center mx-auto' : 'text-left'} ${className}`}>
       {overline && (
         <div className={`inline-block mb-2.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-700 font-heading`}>
           {overline}
@@ -35,4 +39,15 @@ export function SectionHeader({
       )}
     </div>
   );
+
+  if (!animate) {
+    return content;
+  }
+
+  return (
+    <FadeIn direction="up" distance={20} duration={0.5}>
+      {content}
+    </FadeIn>
+  );
 }
+

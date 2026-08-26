@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { PricingCard } from '@/components/ui/PricingCard';
 import { BillingCycleKey, BillingCyclePrice, VpsPlan } from '@/lib/types';
+import { FadeIn, FadeInStagger } from '@/components/ui/FadeIn';
 
 interface PricingProps {
   plans: VpsPlan[];
@@ -31,7 +32,7 @@ export function Pricing({ plans }: PricingProps) {
         />
 
         {cycles.length > 0 && (
-          <div className="mb-10 overflow-x-auto pb-1">
+          <FadeIn direction="up" delay={0.1} className="mb-10 overflow-x-auto pb-1">
             <div
               className="mx-auto flex w-max min-w-full justify-start gap-1 rounded-lg border border-line bg-white p-1.5 shadow-xs sm:min-w-0 sm:justify-center"
               role="tablist"
@@ -54,19 +55,21 @@ export function Pricing({ plans }: PricingProps) {
                 </button>
               ))}
             </div>
-          </div>
+          </FadeIn>
         )}
 
-        <div className="grid grid-cols-1 gap-x-5 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
+        <FadeInStagger className="grid grid-cols-1 gap-x-5 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => (
-            <PricingCard
-              key={plan.id}
-              plan={plan}
-              billingCycle={getCyclePrice(plan)}
-            />
+            <FadeIn key={plan.id} className="h-full">
+              <PricingCard
+                plan={plan}
+                billingCycle={getCyclePrice(plan)}
+              />
+            </FadeIn>
           ))}
-        </div>
+        </FadeInStagger>
       </Container>
     </section>
   );
 }
+
